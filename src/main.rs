@@ -77,7 +77,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     module
                         .send_event(MODULE_NAME, "triggered", &message)
                         .await?;
-                    debug!("Detected {}", keyword_index);
+                    debug!("Detected {keyword_index}");
                 }
             }
         }
