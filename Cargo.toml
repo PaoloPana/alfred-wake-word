@@ -8,7 +8,7 @@ rustpotter = "3.0.2"
 # candle-core 0.2 (used by rustpotter) does not build with half >= 2.5
 half = "~2.4"
 cpal = "0.18"
-alfred-core = "0.1"
+alfred-core = "0.5.0"
 env_logger = "0.11.5"
 
 [lints.clippy]

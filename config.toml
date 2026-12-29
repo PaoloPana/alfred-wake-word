@@ -1,8 +1,12 @@
 [alfred]
-url = "tcp://127.0.0.1"
-pub_port = 5678
-sub_port = 1234
+broker_url = "mqtt://127.0.0.1:1883"
 
-[wake-word]
+[wake_word]
+# Every value must be quoted, numbers and booleans included
 device_name = ""
 wakeword_model = "models/alfred.rpw"
+# threshold = "0.5"         # higher: fewer false detections, lower: more sensitive
+# avg_threshold = "0.2"
+# min_scores = "5"
+# gain_normalizer = "true"
+# band_pass = "false"

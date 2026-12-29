@@ -3,7 +3,7 @@
 The wake word is detected with [rustpotter](https://github.com/GiviMAD/rustpotter).
 Put the model here and set its path as `wakeword_model` in `config.toml`.
 
-## Creating the "alfred" model
+## Creating the "ehi Alfred" model
 
 Install the CLI (`--locked` is required, newer dependency versions do not build):
 
@@ -11,7 +11,7 @@ Install the CLI (`--locked` is required, newer dependency versions do not build)
 cargo install rustpotter-cli --locked
 ```
 
-Record 3 to 8 samples of the wake word, each containing only the word "Alfred" with little
+Record 3 to 8 samples of the wake word, each containing only "ehi Alfred" with little
 silence around it, ideally with the same microphone used by the module:
 
 ```sh
