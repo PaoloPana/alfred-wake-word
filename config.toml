@@ -4,9 +4,9 @@ broker_url = "mqtt://127.0.0.1:1883"
 [wake_word]
 # Every value must be quoted, numbers and booleans included
 device_name = ""
-wakeword_model = "models/alfred.rpw"
-# threshold = "0.5"         # higher: fewer false detections, lower: more sensitive
+wakeword_model = "models/alfred.rpn"
+threshold = "0.8"           # higher: fewer false detections, lower: more sensitive
 # avg_threshold = "0.2"
-# min_scores = "5"
+min_scores = "8"            # consecutive partial detections needed, same effect as threshold
 # gain_normalizer = "true"
 # band_pass = "false"

@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased] - yyyy-mm-dd
+### Added
+- "Ehi Alfred" wake word model (`models/alfred.rpn`)
+- `tools/prepare_recordings.py` and `tools/augment_samples.py`, to train the model from voice recordings (see `models/README.md`)
+
 ### Changed
 - Updated alfred-core to 0.5.0: the transport is now an MQTT 5 broker. In `config.toml` replace `url`, `pub_port` and `sub_port` with `broker_url = "mqtt://127.0.0.1:1883"`; all modules must be on the same alfred-core transport
 - Replaced Porcupine (`pv_porcupine`: Picovoice retired its Rust SDK and yanked every version from crates.io) with the open source [rustpotter](https://github.com/GiviMAD/rustpotter) wake word engine: no access key needed, the model is built from your own recordings (see `models/README.md`)

@@ -3,33 +3,54 @@
 The wake word is detected with [rustpotter](https://github.com/GiviMAD/rustpotter).
 Put the model here and set its path as `wakeword_model` in `config.toml`.
 
-## Creating the "ehi Alfred" model
+`alfred.rpn` detects "ehi Alfred". It is a `medium` network trained with the procedure below and it
+is meant to be used with `threshold = "0.8"` and `min_scores = "8"`.
 
-Install the CLI (`--locked` is required, newer dependency versions do not build):
+## Training the "ehi Alfred" model
+
+Requirements: `ffmpeg`, `python3-numpy` and the CLI (`--locked` is required, newer dependency
+versions do not build):
 
 ```sh
 cargo install rustpotter-cli --locked
 ```
 
-Record 3 to 8 samples of the wake word, each containing only "ehi Alfred" with little
-silence around it, ideally with the same microphone used by the module:
+1. Put the recordings (any format, e.g. Telegram voice messages) in these folders, ignored by git:
+   - `recordings/raw`: "ehi Alfred", even repeated in the same file with a pause of about 1 second.
+     Use different voices, tones, distances and, if possible, the microphone used by the module
+   - `recordings/negatives`: at least 10-20 minutes of speech **without** the wake word
+   - `recordings/noise`: optional background noises
+2. Convert the recordings to trimmed 16 kHz mono WAV files; the pauses are saved as noise:
 
-```sh
-rustpotter-cli devices                       # pick the device index
-rustpotter-cli record -i <index> --ms 1500 alfred1.wav
-rustpotter-cli record -i <index> --ms 1500 alfred2.wav
-# ...
-```
+   ```sh
+   tools/prepare_recordings.py recordings/raw recordings/clean --noise recordings/noise
+   ```
 
-Build the wake word reference and check it in real time:
+3. Generate the variants (pitch, speed, volume, echo, noise) and the negative samples in
+   `dataset/train` and `dataset/test` (remove an existing `dataset` first):
 
-```sh
-rustpotter-cli build --name alfred --path models/alfred.rpw alfred*.wav
-rustpotter-cli spot -i <index> models/alfred.rpw
-```
+   ```sh
+   tools/augment_samples.py recordings/clean dataset --negatives recordings/negatives --noise recordings/noise
+   ```
 
-A reference (`.rpw`) recognises the voice(s) it was recorded with. To detect other speakers,
-record samples from all of them, or train a model (`.rpn`) from a larger set of positive and
-negative samples with `rustpotter-cli train` (see the rustpotter documentation).
+4. Train the model and check it in real time:
 
-Detection can be tuned in `config.toml` with `threshold`, `avg_threshold` and `min_scores`.
+   ```sh
+   rustpotter-cli train -t medium --train-dir dataset/train --test-dir dataset/test --test-epochs 50 -e 300 -l 0.06 models/alfred.rpn
+   rustpotter-cli devices
+   rustpotter-cli spot -g -t 0.8 -m 8 -i <index> models/alfred.rpn
+   ```
+
+The accuracy printed by the training is not enough to judge a model: run `rustpotter-cli test` on
+long recordings with and without the wake word too.
+
+## Tuning
+
+If the wake word is missed lower `threshold` or `min_scores` in `config.toml`, if there are false
+detections raise them. More real recordings improve the model more than more variants.
+
+## Without training
+
+`rustpotter-cli build --name alfred --path models/alfred.rpw recordings/clean/*.wav` builds a
+reference: a few samples are enough and no negatives are needed, but it is less reliable with
+background noise. Use it with a lower threshold (about 0.45).
