@@ -14,3 +14,8 @@ Cargo.lock
 *.pdb
 
 .idea
+
+# Voice recordings and generated samples
+/recordings/
+/dataset/
+__pycache__/

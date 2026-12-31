@@ -1,10 +1,12 @@
 [alfred]
-url = "tcp://127.0.0.1"
-pub_port = 5678
-sub_port = 1234
+broker_url = "mqtt://127.0.0.1:1883"
 
-[wake-word]
-porcupine_access_key = ""
+[wake_word]
+# Every value must be quoted, numbers and booleans included
 device_name = ""
-ppn_model = "models/alfred_it_mac_v3_0_0.ppn"
-lang_model = "models/porcupine_params_it.pv"
+wakeword_model = "models/alfred.rpn"
+threshold = "0.8"           # higher: fewer false detections, lower: more sensitive
+# avg_threshold = "0.2"
+min_scores = "8"            # consecutive partial detections needed, same effect as threshold
+# gain_normalizer = "true"
+# band_pass = "false"
