@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased] - yyyy-mm-dd
+
 ## [0.4.0] - 2026-12-31
 ### Added
 - "Ehi Alfred" wake word model (`models/alfred.rpn`)
